@@ -48,17 +48,13 @@ class GetyourguideClient
      * Parameters:
      *   $location (string, required): GetYourGuide place slug in the {city}-l{id} form,
      *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-     *   $limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function activitiesV2ByLocation(string $location, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function activitiesAllByLocation(string $location, ?string $undefined = null): array
     {
-        return $this->get('/activities-v2/{location}', ['location' => $location, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/activities-all/{location}', ['location' => $location, undefined => $undefined]);
     }
 
     /**
@@ -103,9 +99,9 @@ class GetyourguideClient
      *
      * @return array<string, mixed>
      */
-    public function activityV2ById(string $id, ?string $undefined = null): array
+    public function activityFullById(string $id, ?string $undefined = null): array
     {
-        return $this->get('/activity-v2/{id}', ['id' => $id, undefined => $undefined]);
+        return $this->get('/activity-full/{id}', ['id' => $id, undefined => $undefined]);
     }
 
     /**
@@ -175,7 +171,7 @@ class GetyourguideClient
     }
 
     /**
-     * Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+     * Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
      * site's pages, `total` = the site's count), with the top `enrich` activities
      * optionally carrying full detail (description, images, recent reviews) in a `detail`
      * object.
@@ -187,17 +183,13 @@ class GetyourguideClient
      *   $detail (string): "true" to add detail to the top activities; "false" for
      *     listings only. One of: true, false
      *   $enrich (integer): how many top activities get detail when detail=true (1-5)
-     *   $limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function exploreV2(?string $location = null, ?string $detail = null, ?int $enrich = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function exploreAll(?string $location = null, ?string $detail = null, ?int $enrich = null, ?string $undefined = null): array
     {
-        return $this->get('/explore-v2', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore-all', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, undefined => $undefined]);
     }
 
     /**

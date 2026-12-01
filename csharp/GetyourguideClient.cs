@@ -50,13 +50,9 @@ public class GetyourguideClient
     // Parameters:
     //   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
     //     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-    //   limit (integer): Rows in one page, 1 to 1000 (default 50)
-    //   offset (integer): Rows to skip before the page starts (default 0)
     //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
-    public Task<JsonElement> ActivitiesV2ByLocationAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
-        GetAsync("/activities-v2/{location}", parameters, cancellationToken, "location");
+    public Task<JsonElement> ActivitiesAllByLocationAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+        GetAsync("/activities-all/{location}", parameters, cancellationToken, "location");
 
     // Tour & activity listings for a GetYourGuide place in the site's popularity order:
     // the first page of the site's listing (24 rows), each with price, rating, review
@@ -90,8 +86,8 @@ public class GetyourguideClient
     //   id (string, required): numeric activity id, the number after -t in an activity
     //     URL (e.g. 631866)
     //   undefined (string)
-    public Task<JsonElement> ActivityV2ByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
-        GetAsync("/activity-v2/{id}", parameters, cancellationToken, "id");
+    public Task<JsonElement> ActivityFullByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+        GetAsync("/activity-full/{id}", parameters, cancellationToken, "id");
 
     // Full detail for one activity: title, description, images, starting price, average
     // rating, review count and a sample of recent reviews (author, rating, title, text,
@@ -141,7 +137,7 @@ public class GetyourguideClient
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken);
 
-    // Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+    // Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
     // site's pages, `total` = the site's count), with the top `enrich` activities
     // optionally carrying full detail (description, images, recent reviews) in a `detail`
     // object.
@@ -153,13 +149,9 @@ public class GetyourguideClient
     //   detail (string): "true" to add detail to the top activities; "false" for
     //     listings only. One of: true, false
     //   enrich (integer): how many top activities get detail when detail=true (1-5)
-    //   limit (integer): Rows in one page, 1 to 1000 (default 50)
-    //   offset (integer): Rows to skip before the page starts (default 0)
     //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
-    public Task<JsonElement> ExploreV2Async(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
-        GetAsync("/explore-v2", parameters, cancellationToken);
+    public Task<JsonElement> ExploreAllAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+        GetAsync("/explore-all", parameters, cancellationToken);
 
     // GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose
     // name matches the text, in the site's relevance order, at most the site's top 20

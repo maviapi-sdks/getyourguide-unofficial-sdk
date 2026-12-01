@@ -43,13 +43,9 @@ module GetyourguideSdk
     # Parameters:
     #   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
     #     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-    #   limit (integer): Rows in one page, 1 to 1000 (default 50)
-    #   offset (integer): Rows to skip before the page starts (default 0)
     #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
-    def activities_v2_by_location(**params)
-      get("/activities-v2/{location}", params, %w[location])
+    def activities_all_by_location(**params)
+      get("/activities-all/{location}", params, %w[location])
     end
 
     # Tour & activity listings for a GetYourGuide place in the site's popularity order:
@@ -85,8 +81,8 @@ module GetyourguideSdk
     #   id (string, required): numeric activity id, the number after -t in an activity
     #     URL (e.g. 631866)
     #   undefined (string)
-    def activity_v2_by_id(**params)
-      get("/activity-v2/{id}", params, %w[id])
+    def activity_full_by_id(**params)
+      get("/activity-full/{id}", params, %w[id])
     end
 
     # Full detail for one activity: title, description, images, starting price, average
@@ -140,7 +136,7 @@ module GetyourguideSdk
       get("/explore", params, %w[])
     end
 
-    # Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+    # Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
     # site's pages, `total` = the site's count), with the top `enrich` activities
     # optionally carrying full detail (description, images, recent reviews) in a `detail`
     # object.
@@ -152,13 +148,9 @@ module GetyourguideSdk
     #   detail (string): "true" to add detail to the top activities; "false" for
     #     listings only. One of: true, false
     #   enrich (integer): how many top activities get detail when detail=true (1-5)
-    #   limit (integer): Rows in one page, 1 to 1000 (default 50)
-    #   offset (integer): Rows to skip before the page starts (default 0)
     #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
-    def explore_v2(**params)
-      get("/explore-v2", params, %w[])
+    def explore_all(**params)
+      get("/explore-all", params, %w[])
     end
 
     # GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose

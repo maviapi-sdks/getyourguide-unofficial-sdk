@@ -64,7 +64,7 @@ func New(apiKey string) *Client {
 	}
 }
 
-// ActivitiesV2ByLocation: Every tour & activity GetYourGuide lists for a place, across all of the site's
+// ActivitiesAllByLocation: Every tour & activity GetYourGuide lists for a place, across all of the site's
 // pages: price, rating, review count, duration, next availability, image. `total` is
 // the site's own count; rows come in the site's popularity order, then the remaining
 // activities by ascending price.
@@ -75,13 +75,9 @@ func New(apiKey string) *Client {
 //
 //   - location (string, required): GetYourGuide place slug in the {city}-l{id} form,
 //     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-//   - limit (integer): Rows in one page, 1 to 1000 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) ActivitiesV2ByLocation(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/activities-v2/{location}", params, "location")
+func (c *Client) ActivitiesAllByLocation(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/activities-all/{location}", params, "location")
 }
 
 // ActivitiesByLocation: Tour & activity listings for a GetYourGuide place in the site's popularity order:
@@ -103,7 +99,7 @@ func (c *Client) ActivitiesByLocation(ctx context.Context, params Params) (json.
 	return c.get(ctx, "/activities/{location}", params, "location")
 }
 
-// ActivityV2ById: Full detail for one activity (as /activity: title, description, images, price,
+// ActivityFullById: Full detail for one activity (as /activity: title, description, images, price,
 // rating, reviews) plus where and how it happens: meeting point with address and
 // coordinates, other start points and a separate end point, pickup, the main
 // attraction (id, name, coordinates, URL) and the places visited with coordinates, the
@@ -119,8 +115,8 @@ func (c *Client) ActivitiesByLocation(ctx context.Context, params Params) (json.
 //   - id (string, required): numeric activity id, the number after -t in an activity
 //     URL (e.g. 631866)
 //   - undefined (string)
-func (c *Client) ActivityV2ById(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/activity-v2/{id}", params, "id")
+func (c *Client) ActivityFullById(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/activity-full/{id}", params, "id")
 }
 
 // ActivityById: Full detail for one activity: title, description, images, starting price, average
@@ -177,7 +173,7 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 	return c.get(ctx, "/explore", params)
 }
 
-// ExploreV2: Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+// ExploreAll: Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
 // site's pages, `total` = the site's count), with the top `enrich` activities
 // optionally carrying full detail (description, images, recent reviews) in a `detail`
 // object.
@@ -190,13 +186,9 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //   - detail (string): "true" to add detail to the top activities; "false" for
 //     listings only. One of: true, false
 //   - enrich (integer): how many top activities get detail when detail=true (1-5)
-//   - limit (integer): Rows in one page, 1 to 1000 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/explore-v2", params)
+func (c *Client) ExploreAll(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/explore-all", params)
 }
 
 // Locations: GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose

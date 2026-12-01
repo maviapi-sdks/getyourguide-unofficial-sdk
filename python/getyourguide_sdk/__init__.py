@@ -49,7 +49,7 @@ class GetyourguideClient:
         self.base_url = root.rstrip("/") + "/v1/sites/getyourguide"
         self.timeout = timeout
 
-    def activities_v2_by_location(self, *, location: str, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activities_all_by_location(self, *, location: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Every tour & activity GetYourGuide lists for a place, across all of the site's
         pages: price, rating, review count, duration, next availability, image. `total` is
@@ -61,13 +61,9 @@ class GetyourguideClient:
         Parameters:
           location (string, required): GetYourGuide place slug in the {city}-l{id} form,
             e.g. venice-l35 (from /locations, /catalog or an activity URL)
-          limit (integer): Rows in one page, 1 to 1000 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/activities-v2/{location}", {"location": location, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/activities-all/{location}", {"location": location, undefined: undefined})
 
     def activities_by_location(self, *, location: str, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
@@ -88,7 +84,7 @@ class GetyourguideClient:
         """
         return self._get("/activities/{location}", {"location": location, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def activity_v2_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activity_full_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Full detail for one activity (as /activity: title, description, images, price,
         rating, reviews) plus where and how it happens: meeting point with address and
@@ -106,7 +102,7 @@ class GetyourguideClient:
             URL (e.g. 631866)
           undefined (string)
         """
-        return self._get("/activity-v2/{id}", {"id": id, undefined: undefined})
+        return self._get("/activity-full/{id}", {"id": id, undefined: undefined})
 
     def activity_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
@@ -162,9 +158,9 @@ class GetyourguideClient:
         """
         return self._get("/explore", {"location": location, "detail": detail, "enrich": enrich, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def explore_v2(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_all(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+        Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
         site's pages, `total` = the site's count), with the top `enrich` activities
         optionally carrying full detail (description, images, recent reviews) in a `detail`
         object.
@@ -176,13 +172,9 @@ class GetyourguideClient:
           detail (string): "true" to add detail to the top activities; "false" for
             listings only. One of: true, false
           enrich (integer): how many top activities get detail when detail=true (1-5)
-          limit (integer): Rows in one page, 1 to 1000 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/explore-v2", {"location": location, "detail": detail, "enrich": enrich, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore-all", {"location": location, "detail": detail, "enrich": enrich, undefined: undefined})
 
     def locations(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """

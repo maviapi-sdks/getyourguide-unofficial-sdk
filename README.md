@@ -152,13 +152,13 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /activities-v2/{location}`](#get-activities-v2location) | Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. | 5 |
+| [`GET /activities-all/{location}`](#get-activities-alllocation) | Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. | 5 |
 | [`GET /activities/{location}`](#get-activitieslocation) | Tour & activity listings for a GetYourGuide place in the site's popularity order: the first page of the site's listing (24 rows), each with price, rating, review count, next availability, place label and image. | 5 |
-| [`GET /activity-v2/{id}`](#get-activity-v2id) | Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL. | 5 |
+| [`GET /activity-full/{id}`](#get-activity-fullid) | Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL. | 5 |
 | [`GET /activity/{id}`](#get-activityid) | Full detail for one activity: title, description, images, starting price, average rating, review count and a sample of recent reviews (author, rating, title, text, date). | 5 |
 | [`GET /catalog`](#get-catalog) | Activity URLs listed in one GetYourGuide activity sitemap file (about 5000 per file; URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out), each with its activity id and place slug. | 5 |
 | [`GET /explore`](#get-explore) | A place's tour & activity listings in the site's popularity order (the first page of 24 rows, as /activities), with the top `enrich` listings optionally carrying full detail (description, images, recent reviews) in a `detail` object. | 5 |
-| [`GET /explore-v2`](#get-explore-v2) | Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object. | 5 |
+| [`GET /explore-all`](#get-explore-all) | Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object. | 5 |
 | [`GET /locations`](#get-locations) | GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose name matches the text, in the site's relevance order, at most the site's top 20 suggestions: id, name, type, descriptor such as 'City in Italy', and the place slug (e.g. | 5 |
 | [`GET /search`](#get-search) | One page (24 rows) of GetYourGuide's tour & activity search, by free text and/or place, with the site's filters and sort orders. | 5 |
 
@@ -178,29 +178,24 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 | 401 | `missing_api_key` | No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`). |
 | 402 | `credit_limit_reached` | The plan's credits for this period are used up. |
 | 403 | `account_banned` | The account that owns the key is suspended. |
-| 410 | `cursor_expired` | The stored copy of the list this cursor walks is gone. Start the list again without cursor. |
 | 429 | `rate_limited` | Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`. |
 | 502 | `scrape_failed` | The source site could not be read this time. Retrying later usually works. |
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
 
-### `GET /activities-v2/{location}`
+### `GET /activities-all/{location}`
 
 Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. `total` is the site's own count; rows come in the site's popularity order, then the remaining activities by ascending price.
 
 Each successful request uses 5 credits.
 
-Methods: `activities_v2_by_location` (Python, Ruby) · `activitiesV2ByLocation` (JavaScript/TypeScript, PHP, Java) · `ActivitiesV2ByLocation` (Go) · `ActivitiesV2ByLocationAsync` (C#)
+Methods: `activities_all_by_location` (Python, Ruby) · `activitiesAllByLocation` (JavaScript/TypeScript, PHP, Java) · `ActivitiesAllByLocation` (Go) · `ActivitiesAllByLocationAsync` (C#)
 
 Parameters:
 
 - `location` (string, required, in the path): GetYourGuide place slug in the {city}-l{id} form, e.g. venice-l35 (from /locations, /catalog or an activity URL). Example: `venice-l35`.
-- `limit` (integer, optional): Rows in one page, 1 to 1000 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -245,14 +240,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }
@@ -325,13 +312,13 @@ Parameters:
 
 </details>
 
-### `GET /activity-v2/{id}`
+### `GET /activity-full/{id}`
 
 Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL.
 
 Each successful request uses 5 credits.
 
-Methods: `activity_v2_by_id` (Python, Ruby) · `activityV2ById` (JavaScript/TypeScript, PHP, Java) · `ActivityV2ById` (Go) · `ActivityV2ByIdAsync` (C#)
+Methods: `activity_full_by_id` (Python, Ruby) · `activityFullById` (JavaScript/TypeScript, PHP, Java) · `ActivityFullById` (Go) · `ActivityFullByIdAsync` (C#)
 
 Parameters:
 
@@ -618,23 +605,19 @@ Parameters:
 
 </details>
 
-### `GET /explore-v2`
+### `GET /explore-all`
 
-Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.
+Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.
 
 Each successful request uses 5 credits.
 
-Methods: `explore_v2` (Python, Ruby) · `exploreV2` (JavaScript/TypeScript, PHP, Java) · `ExploreV2` (Go) · `ExploreV2Async` (C#)
+Methods: `explore_all` (Python, Ruby) · `exploreAll` (JavaScript/TypeScript, PHP, Java) · `ExploreAll` (Go) · `ExploreAllAsync` (C#)
 
 Parameters:
 
 - `location` (string, optional): GetYourGuide place slug, e.g. venice-l35 (from /locations). Example: `venice-l35`.
 - `detail` (string, optional): "true" to add detail to the top activities; "false" for listings only. One of: `true`, `false`. Example: `false`.
 - `enrich` (integer, optional): how many top activities get detail when detail=true (1-5). Example: `3`.
-- `limit` (integer, optional): Rows in one page, 1 to 1000 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -681,14 +664,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GetYourGuide API",
-    "version": "2026-11-27",
+    "version": "2026-12-01",
     "description": "Tour & activity listings from GetYourGuide — prices, ratings, availability dates and destinations, plus per-activity detail and bulk sitemap discovery.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/getyourguide",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -21,9 +21,9 @@
     }
   ],
   "paths": {
-    "/activities-v2/{location}": {
+    "/activities-all/{location}": {
       "get": {
-        "operationId": "activitiesV2ByLocation",
+        "operationId": "activitiesAllByLocation",
         "summary": "Activities V2",
         "description": "Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. `total` is the site's own count; rows come in the site's popularity order, then the remaining activities by ascending price.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -37,35 +37,6 @@
               "type": "string"
             },
             "example": "venice-l35"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 1000 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -335,29 +306,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -385,9 +333,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -712,9 +657,9 @@
         }
       }
     },
-    "/activity-v2/{id}": {
+    "/activity-full/{id}": {
       "get": {
-        "operationId": "activityV2ById",
+        "operationId": "activityFullById",
         "summary": "Activity V2",
         "description": "Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -2130,11 +2075,11 @@
         }
       }
     },
-    "/explore-v2": {
+    "/explore-all": {
       "get": {
-        "operationId": "exploreV2",
+        "operationId": "exploreAll",
         "summary": "Explore V2",
-        "description": "Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.\n\nEach successful request uses 5 credits.",
+        "description": "Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2173,35 +2118,6 @@
               "default": 3
             },
             "example": 3
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 1000 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -2485,29 +2401,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -2535,9 +2428,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"

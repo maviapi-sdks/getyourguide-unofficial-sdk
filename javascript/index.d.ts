@@ -16,22 +16,12 @@ export declare class ApiError extends Error {
   constructor(status: number, code: string, message: string);
 }
 
-export interface ActivitiesV2ByLocationParams {
+export interface ActivitiesAllByLocationParams {
   /**
    * GetYourGuide place slug in the {city}-l{id} form, e.g. venice-l35 (from /locations,
    * /catalog or an activity URL)
    */
   "location": string;
-  /**
-   * Rows in one page, 1 to 1000 (default 50)
-   */
-  "limit"?: number;
-  /**
-   * Rows to skip before the page starts (default 0)
-   */
-  "offset"?: number;
-  undefined?: string;
-  undefined?: string;
   undefined?: string;
 }
 
@@ -54,7 +44,7 @@ export interface ActivitiesByLocationParams {
   undefined?: string;
 }
 
-export interface ActivityV2ByIdParams {
+export interface ActivityFullByIdParams {
   /**
    * numeric activity id, the number after -t in an activity URL (e.g. 631866)
    */
@@ -115,7 +105,7 @@ export interface ExploreParams {
   undefined?: string;
 }
 
-export interface ExploreV2Params {
+export interface ExploreAllParams {
   /**
    * GetYourGuide place slug, e.g. venice-l35 (from /locations)
    */
@@ -129,16 +119,6 @@ export interface ExploreV2Params {
    * how many top activities get detail when detail=true (1-5)
    */
   "enrich"?: number;
-  /**
-   * Rows in one page, 1 to 1000 (default 50)
-   */
-  "limit"?: number;
-  /**
-   * Rows to skip before the page starts (default 0)
-   */
-  "offset"?: number;
-  undefined?: string;
-  undefined?: string;
   undefined?: string;
 }
 
@@ -258,13 +238,9 @@ export declare class GetyourguideClient {
    * Parameters:
    *   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
    *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-   *   limit (integer): Rows in one page, 1 to 1000 (default 50)
-   *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
    *   undefined (string)
    */
-  activitiesV2ByLocation(params: ActivitiesV2ByLocationParams): Promise<Record<string, any>>;
+  activitiesAllByLocation(params: ActivitiesAllByLocationParams): Promise<Record<string, any>>;
   /**
    * Tour & activity listings for a GetYourGuide place in the site's popularity order:
    * the first page of the site's listing (24 rows), each with price, rating, review
@@ -299,7 +275,7 @@ export declare class GetyourguideClient {
    *     URL (e.g. 631866)
    *   undefined (string)
    */
-  activityV2ById(params: ActivityV2ByIdParams): Promise<Record<string, any>>;
+  activityFullById(params: ActivityFullByIdParams): Promise<Record<string, any>>;
   /**
    * Full detail for one activity: title, description, images, starting price, average
    * rating, review count and a sample of recent reviews (author, rating, title, text,
@@ -349,7 +325,7 @@ export declare class GetyourguideClient {
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
-   * Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+   * Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
    * site's pages, `total` = the site's count), with the top `enrich` activities
    * optionally carrying full detail (description, images, recent reviews) in a `detail`
    * object.
@@ -361,13 +337,9 @@ export declare class GetyourguideClient {
    *   detail (string): "true" to add detail to the top activities; "false" for
    *     listings only. One of: true, false
    *   enrich (integer): how many top activities get detail when detail=true (1-5)
-   *   limit (integer): Rows in one page, 1 to 1000 (default 50)
-   *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
    *   undefined (string)
    */
-  exploreV2(params?: ExploreV2Params): Promise<Record<string, any>>;
+  exploreAll(params?: ExploreAllParams): Promise<Record<string, any>>;
   /**
    * GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose
    * name matches the text, in the site's relevance order, at most the site's top 20

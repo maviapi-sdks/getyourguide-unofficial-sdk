@@ -71,14 +71,10 @@ public class GetyourguideClient {
      * Parameters:
      *   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
      *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-     *   limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String activitiesV2ByLocation(Map<String, Object> params) {
-        return get("/activities-v2/{location}", params, "location");
+    public String activitiesAllByLocation(Map<String, Object> params) {
+        return get("/activities-all/{location}", params, "location");
     }
 
     /**
@@ -118,8 +114,8 @@ public class GetyourguideClient {
      *     URL (e.g. 631866)
      *   undefined (string)
      */
-    public String activityV2ById(Map<String, Object> params) {
-        return get("/activity-v2/{id}", params, "id");
+    public String activityFullById(Map<String, Object> params) {
+        return get("/activity-full/{id}", params, "id");
     }
 
     /**
@@ -180,7 +176,7 @@ public class GetyourguideClient {
     }
 
     /**
-     * Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+     * Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
      * site's pages, `total` = the site's count), with the top `enrich` activities
      * optionally carrying full detail (description, images, recent reviews) in a `detail`
      * object.
@@ -192,14 +188,10 @@ public class GetyourguideClient {
      *   detail (string): "true" to add detail to the top activities; "false" for
      *     listings only. One of: true, false
      *   enrich (integer): how many top activities get detail when detail=true (1-5)
-     *   limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String exploreV2(Map<String, Object> params) {
-        return get("/explore-v2", params);
+    public String exploreAll(Map<String, Object> params) {
+        return get("/explore-all", params);
     }
 
     /**

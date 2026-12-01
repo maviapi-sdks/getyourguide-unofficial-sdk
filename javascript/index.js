@@ -36,8 +36,8 @@ export class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    */
-  activitiesV2ByLocation(params) {
-    return this.request("/activities-v2/{location}", params, ["location"]);
+  activitiesAllByLocation(params) {
+    return this.request("/activities-all/{location}", params, ["location"]);
   }
 
   /**
@@ -63,8 +63,8 @@ export class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    */
-  activityV2ById(params) {
-    return this.request("/activity-v2/{id}", params, ["id"]);
+  activityFullById(params) {
+    return this.request("/activity-full/{id}", params, ["id"]);
   }
 
   /**
@@ -101,15 +101,15 @@ export class GetyourguideClient {
   }
 
   /**
-   * Every tour & activity GetYourGuide lists for a place (as /activities-v2: all of the
+   * Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the
    * site's pages, `total` = the site's count), with the top `enrich` activities
    * optionally carrying full detail (description, images, recent reviews) in a `detail`
    * object.
    *
    * Each successful request uses 5 credits.
    */
-  exploreV2(params = {}) {
-    return this.request("/explore-v2", params, []);
+  exploreAll(params = {}) {
+    return this.request("/explore-all", params, []);
   }
 
   /**
