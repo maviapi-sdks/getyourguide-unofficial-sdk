@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GetYourGuide API",
-    "version": "2026-12-01",
+    "version": "2026-12-02",
     "description": "Tour & activity listings from GetYourGuide — prices, ratings, availability dates and destinations, plus per-activity detail and bulk sitemap discovery.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/getyourguide",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "activitiesAllByLocation",
         "summary": "Activities V2",
-        "description": "Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. `total` is the site's own count; rows come in the site's popularity order, then the remaining activities by ascending price.\n\nEach successful request uses 5 credits.",
+        "description": "Every tour and activity GetYourGuide lists for a place, with price, rating, duration and next availability.\n\ntotal is the site's own count. Rows come in the site's popularity order, then the remaining activities by ascending price.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -347,7 +347,7 @@
       "get": {
         "operationId": "activitiesByLocation",
         "summary": "Activities",
-        "description": "Tour & activity listings for a GetYourGuide place in the site's popularity order: the first page of the site's listing (24 rows), each with price, rating, review count, next availability, place label and image.\n\nEach successful request uses 5 credits.",
+        "description": "The first page (24 rows) of tour and activity listings for a GetYourGuide place, in popularity order.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -661,7 +661,7 @@
       "get": {
         "operationId": "activityFullById",
         "summary": "Activity V2",
-        "description": "Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL.\n\nEach successful request uses 5 credits.",
+        "description": "Full detail for one GetYourGuide activity, including meeting point, places visited, duration and cancellation policy.\n\nIncludes everything /activity returns, plus start and end points, pickup, guide languages, and the city and country.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1465,7 +1465,7 @@
       "get": {
         "operationId": "catalog",
         "summary": "Catalog",
-        "description": "Activity URLs listed in one GetYourGuide activity sitemap file (about 5000 per file; URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out), each with its activity id and place slug.\n\nEach successful request uses 5 credits.",
+        "description": "Activity URLs from one GetYourGuide activity sitemap file, each with its activity id and place slug.\n\nAbout 5000 URLs per file. URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1731,7 +1731,7 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "A place's tour & activity listings in the site's popularity order (the first page of 24 rows, as /activities), with the top `enrich` listings optionally carrying full detail (description, images, recent reviews) in a `detail` object.\n\nEach successful request uses 5 credits.",
+        "description": "A place's first page of tour and activity listings (24 rows), with the top listings optionally carrying full detail.\n\nSame rows and order as /activities. Detail (description, images, recent reviews) is in a detail object on the top enrich listings.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2079,7 +2079,7 @@
       "get": {
         "operationId": "exploreAll",
         "summary": "Explore V2",
-        "description": "Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.\n\nEach successful request uses 5 credits.",
+        "description": "Every tour and activity GetYourGuide lists for a place, with the top ones optionally carrying full detail.\n\nSame rows as /activities-all; total is the site's count. Detail (description, images, recent reviews) is in a detail object on the top enrich activities.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2442,7 +2442,7 @@
       "get": {
         "operationId": "locations",
         "summary": "Locations",
-        "description": "GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose name matches the text, in the site's relevance order, at most the site's top 20 suggestions: id, name, type, descriptor such as 'City in Italy', and the place slug (e.g. venice-l35) that the location parameter of the other endpoints takes.\n\nEach successful request uses 5 credits.",
+        "description": "GetYourGuide places whose name matches the text, with the place slug the other endpoints take as location.\n\nRelevance order, at most the site's top 20 suggestions. Each place has an id, name, type and a descriptor such as 'City in Italy'.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2729,7 +2729,7 @@
       "get": {
         "operationId": "search",
         "summary": "Search",
-        "description": "One page (24 rows) of GetYourGuide's tour & activity search, by free text and/or place, with the site's filters and sort orders. `total` is the site's own count of results for the query; `has_more` says whether page+1 holds more.\n\nEach successful request uses 5 credits.",
+        "description": "One page (24 rows) of GetYourGuide tour and activity search results by text and/or place, with filters and sort orders.\n\ntotal is the site's own count of results for the query; has_more says whether page+1 holds more.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

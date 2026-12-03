@@ -152,15 +152,15 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /activities-all/{location}`](#get-activities-alllocation) | Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. | 5 |
-| [`GET /activities/{location}`](#get-activitieslocation) | Tour & activity listings for a GetYourGuide place in the site's popularity order: the first page of the site's listing (24 rows), each with price, rating, review count, next availability, place label and image. | 5 |
-| [`GET /activity-full/{id}`](#get-activity-fullid) | Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL. | 5 |
+| [`GET /activities-all/{location}`](#get-activities-alllocation) | Every tour and activity GetYourGuide lists for a place, with price, rating, duration and next availability. | 5 |
+| [`GET /activities/{location}`](#get-activitieslocation) | The first page (24 rows) of tour and activity listings for a GetYourGuide place, in popularity order. | 5 |
+| [`GET /activity-full/{id}`](#get-activity-fullid) | Full detail for one GetYourGuide activity, including meeting point, places visited, duration and cancellation policy. | 5 |
 | [`GET /activity/{id}`](#get-activityid) | Full detail for one activity: title, description, images, starting price, average rating, review count and a sample of recent reviews (author, rating, title, text, date). | 5 |
-| [`GET /catalog`](#get-catalog) | Activity URLs listed in one GetYourGuide activity sitemap file (about 5000 per file; URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out), each with its activity id and place slug. | 5 |
-| [`GET /explore`](#get-explore) | A place's tour & activity listings in the site's popularity order (the first page of 24 rows, as /activities), with the top `enrich` listings optionally carrying full detail (description, images, recent reviews) in a `detail` object. | 5 |
-| [`GET /explore-all`](#get-explore-all) | Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object. | 5 |
-| [`GET /locations`](#get-locations) | GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose name matches the text, in the site's relevance order, at most the site's top 20 suggestions: id, name, type, descriptor such as 'City in Italy', and the place slug (e.g. | 5 |
-| [`GET /search`](#get-search) | One page (24 rows) of GetYourGuide's tour & activity search, by free text and/or place, with the site's filters and sort orders. | 5 |
+| [`GET /catalog`](#get-catalog) | Activity URLs from one GetYourGuide activity sitemap file, each with its activity id and place slug. | 5 |
+| [`GET /explore`](#get-explore) | A place's first page of tour and activity listings (24 rows), with the top listings optionally carrying full detail. | 5 |
+| [`GET /explore-all`](#get-explore-all) | Every tour and activity GetYourGuide lists for a place, with the top ones optionally carrying full detail. | 5 |
+| [`GET /locations`](#get-locations) | GetYourGuide places whose name matches the text, with the place slug the other endpoints take as location. | 5 |
+| [`GET /search`](#get-search) | One page (24 rows) of GetYourGuide tour and activity search results by text and/or place, with filters and sort orders. | 5 |
 
 Try each one in the browser on the [GetYourGuide API page](https://maviapi.com/apis/getyourguide?utm_source=github&utm_medium=readme&utm_campaign=sdk-getyourguide).
 
@@ -183,11 +183,13 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /activities-all/{location}`
 
-Every tour & activity GetYourGuide lists for a place, across all of the site's pages: price, rating, review count, duration, next availability, image. `total` is the site's own count; rows come in the site's popularity order, then the remaining activities by ascending price.
+Every tour and activity GetYourGuide lists for a place, with price, rating, duration and next availability.
+
+total is the site's own count. Rows come in the site's popularity order, then the remaining activities by ascending price.
 
 Each successful request uses 5 credits.
 
@@ -249,7 +251,7 @@ Parameters:
 
 ### `GET /activities/{location}`
 
-Tour & activity listings for a GetYourGuide place in the site's popularity order: the first page of the site's listing (24 rows), each with price, rating, review count, next availability, place label and image.
+The first page (24 rows) of tour and activity listings for a GetYourGuide place, in popularity order.
 
 Each successful request uses 5 credits.
 
@@ -314,7 +316,9 @@ Parameters:
 
 ### `GET /activity-full/{id}`
 
-Full detail for one activity (as /activity: title, description, images, price, rating, reviews) plus where and how it happens: meeting point with address and coordinates, other start points and a separate end point, pickup, the main attraction (id, name, coordinates, URL) and the places visited with coordinates, the city (id, name, slug) and country, duration with its lower and upper bound in minutes, guide languages and the kind of guide offering them, category and the site's numeric category ids, free cancellation and the cancellation policy, and the activity URL.
+Full detail for one GetYourGuide activity, including meeting point, places visited, duration and cancellation policy.
+
+Includes everything /activity returns, plus start and end points, pickup, guide languages, and the city and country.
 
 Each successful request uses 5 credits.
 
@@ -481,7 +485,9 @@ Parameters:
 
 ### `GET /catalog`
 
-Activity URLs listed in one GetYourGuide activity sitemap file (about 5000 per file; URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out), each with its activity id and place slug.
+Activity URLs from one GetYourGuide activity sitemap file, each with its activity id and place slug.
+
+About 5000 URLs per file. URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out.
 
 Each successful request uses 5 credits.
 
@@ -539,7 +545,9 @@ Parameters:
 
 ### `GET /explore`
 
-A place's tour & activity listings in the site's popularity order (the first page of 24 rows, as /activities), with the top `enrich` listings optionally carrying full detail (description, images, recent reviews) in a `detail` object.
+A place's first page of tour and activity listings (24 rows), with the top listings optionally carrying full detail.
+
+Same rows and order as /activities. Detail (description, images, recent reviews) is in a detail object on the top enrich listings.
 
 Each successful request uses 5 credits.
 
@@ -607,7 +615,9 @@ Parameters:
 
 ### `GET /explore-all`
 
-Every tour & activity GetYourGuide lists for a place (as /activities-all: all of the site's pages, `total` = the site's count), with the top `enrich` activities optionally carrying full detail (description, images, recent reviews) in a `detail` object.
+Every tour and activity GetYourGuide lists for a place, with the top ones optionally carrying full detail.
+
+Same rows as /activities-all; total is the site's count. Detail (description, images, recent reviews) is in a detail object on the top enrich activities.
 
 Each successful request uses 5 credits.
 
@@ -673,7 +683,9 @@ Parameters:
 
 ### `GET /locations`
 
-GetYourGuide places (cities, regions, countries, attractions, neighborhoods) whose name matches the text, in the site's relevance order, at most the site's top 20 suggestions: id, name, type, descriptor such as 'City in Italy', and the place slug (e.g. venice-l35) that the location parameter of the other endpoints takes.
+GetYourGuide places whose name matches the text, with the place slug the other endpoints take as location.
+
+Relevance order, at most the site's top 20 suggestions. Each place has an id, name, type and a descriptor such as 'City in Italy'.
 
 Each successful request uses 5 credits.
 
@@ -734,7 +746,9 @@ Parameters:
 
 ### `GET /search`
 
-One page (24 rows) of GetYourGuide's tour & activity search, by free text and/or place, with the site's filters and sort orders. `total` is the site's own count of results for the query; `has_more` says whether page+1 holds more.
+One page (24 rows) of GetYourGuide tour and activity search results by text and/or place, with filters and sort orders.
+
+total is the site's own count of results for the query; has_more says whether page+1 holds more.
 
 Each successful request uses 5 credits.
 
