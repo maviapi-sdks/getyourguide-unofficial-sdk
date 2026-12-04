@@ -21,7 +21,7 @@ pip install "git+https://github.com/maviapi-sdks/getyourguide-unofficial-sdk#sub
 from getyourguide_sdk import GetyourguideClient
 
 client = GetyourguideClient()  # or GetyourguideClient("mvk_live_...")
-result = client.explore(location="venice-l35", limit=5)
+result = client.activities_by_location(location="venice-l35", limit=5)
 print(result)
 ```
 
@@ -35,7 +35,7 @@ npm install github:maviapi-sdks/getyourguide-unofficial-sdk
 import { GetyourguideClient } from "getyourguide-unofficial-sdk";
 
 const client = new GetyourguideClient(); // or new GetyourguideClient({ apiKey: "mvk_live_..." })
-const result = await client.explore({ location: "venice-l35", limit: 5 });
+const result = await client.activitiesByLocation({ location: "venice-l35", limit: 5 });
 console.log(result);
 ```
 
@@ -58,7 +58,7 @@ import (
 
 func main() {
 	client := getyourguide.New("") // or getyourguide.New("mvk_live_...")
-	result, err := client.Explore(context.Background(), getyourguide.Params{"location": "venice-l35", "limit": 5})
+	result, err := client.ActivitiesByLocation(context.Background(), getyourguide.Params{"location": "venice-l35", "limit": 5})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -81,7 +81,7 @@ require 'vendor/autoload.php';
 use GetyourguideSdk\GetyourguideClient;
 
 $client = new GetyourguideClient(); // or new GetyourguideClient('mvk_live_...')
-$result = $client->explore(location: 'venice-l35', limit: 5);
+$result = $client->activitiesByLocation(location: 'venice-l35', limit: 5);
 print_r($result);
 ```
 
@@ -96,7 +96,7 @@ gem "getyourguide_sdk", git: "https://github.com/maviapi-sdks/getyourguide-unoff
 require "getyourguide_sdk"
 
 client = GetyourguideSdk::Client.new # or GetyourguideSdk::Client.new(api_key: "mvk_live_...")
-result = client.explore(location: "venice-l35", limit: 5)
+result = client.activities_by_location(location: "venice-l35", limit: 5)
 puts result
 ```
 
@@ -125,7 +125,7 @@ import java.util.Map;
 public class Example {
     public static void main(String[] args) {
         GetyourguideClient client = new GetyourguideClient(); // or new GetyourguideClient("mvk_live_...")
-        String json = client.explore(Map.of("location", "venice-l35", "limit", 5));
+        String json = client.activitiesByLocation(Map.of("location", "venice-l35", "limit", 5));
         System.out.println(json);
     }
 }
@@ -144,7 +144,7 @@ The client is one file with no dependencies, so you can also copy [`Getyourguide
 using GetyourguideSdk;
 
 var client = new GetyourguideClient(); // or new GetyourguideClient("mvk_live_...")
-var result = await client.ExploreAsync(new Dictionary<string, object?> { ["location"] = "venice-l35", ["limit"] = 5 });
+var result = await client.ActivitiesByLocationAsync(new Dictionary<string, object?> { ["location"] = "venice-l35", ["limit"] = 5 });
 Console.WriteLine(result);
 ```
 
@@ -242,8 +242,8 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -307,8 +307,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -421,8 +421,8 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -476,8 +476,8 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -536,8 +536,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -606,8 +606,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -674,8 +674,8 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -737,8 +737,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
@@ -855,8 +855,8 @@ Parameters:
     "has_more": null,
     "next_cursor": null
   },
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
