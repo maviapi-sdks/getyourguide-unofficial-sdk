@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GetYourGuide API",
-    "version": "2026-12-02",
+    "version": "2026-12-04",
     "description": "Tour & activity listings from GetYourGuide — prices, ratings, availability dates and destinations, plus per-activity detail and bulk sitemap discovery.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/getyourguide",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -111,21 +111,21 @@
                             "integer",
                             "null"
                           ],
-                          "example": 1171
+                          "example": 1173
                         },
                         "complete": {
                           "type": [
                             "boolean",
                             "null"
                           ],
-                          "example": true
+                          "example": false
                         },
                         "count": {
                           "type": [
                             "integer",
                             "null"
                           ],
-                          "example": 1171
+                          "example": 155
                         },
                         "activities": {
                           "type": [
@@ -203,7 +203,7 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 29107
+                                "example": 29137
                               },
                               "category": {
                                 "type": [
@@ -231,7 +231,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T04:00:00+01:00"
+                                "example": "2026-12-04T08:00:00+01:00"
                               },
                               "location": {
                                 "type": [
@@ -245,7 +245,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg"
+                                "example": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg"
                               },
                               "position": {
                                 "type": [
@@ -268,7 +268,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 1171
+                              "example": 155
                             },
                             "has_more": {
                               "type": [
@@ -288,7 +288,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:25.675Z"
+                          "example": "2026-12-04T02:58:11.392Z"
                         },
                         "age": {
                           "type": [
@@ -512,14 +512,14 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 29107
+                                "example": 29137
                               },
                               "available_from": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T04:00:00+01:00"
+                                "example": "2026-12-04T08:00:00+01:00"
                               },
                               "location": {
                                 "type": [
@@ -533,7 +533,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg"
+                                "example": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg"
                               },
                               "position": {
                                 "type": [
@@ -576,7 +576,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:07.709Z"
+                          "example": "2026-12-04T02:58:11.411Z"
                         },
                         "age": {
                           "type": [
@@ -756,7 +756,7 @@
                           ],
                           "items": {
                             "type": "string",
-                            "example": "https://cdn.getyourguide.com/image/fit=crop,width=180,height=180/tour_img/de83673bd7f4f95ff8d7be25c511284d096843c63fb6f69ea5da5ec0e5e15fda.jpg"
+                            "example": "https://cdn.getyourguide.com/img/tour/de83673bd7f4f95ff8d7be25c511284d096843c63fb6f69ea5da5ec0e5e15fda.jpg/53.jpg"
                           }
                         },
                         "price": {
@@ -778,14 +778,14 @@
                             "number",
                             "null"
                           ],
-                          "example": 4.556669946756984
+                          "example": 4.546925737102655
                         },
                         "review_count": {
                           "type": [
                             "integer",
                             "null"
                           ],
-                          "example": 1741
+                          "example": 1775
                         },
                         "reviews": {
                           "type": [
@@ -800,7 +800,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "Joy"
+                                "example": "Jeremy"
                               },
                               "rating": {
                                 "type": [
@@ -818,14 +818,14 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "What a memorable day. Loved it. Would do it again and recommend strongly."
+                                "example": "Our guide was great! The tour was in the morning so we had enough time to have a relaxed tour through the Forum and Palatine Hill before moving onto the Colosseum. We took about 45 minutes to an hour in the Colosseum itself. Great access to the arena floor as well as the upper 2 floors. Would recommend this tour if you are looking to visit the Colosseum with a guide. It was thorough, well organized, and informative!"
                               },
                               "date": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T07:30:59+01:00"
+                                "example": "2026-12-03T15:52:51+01:00"
                               }
                             }
                           }
@@ -1147,7 +1147,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:35.231Z"
+                          "example": "2026-12-04T02:59:10.767Z"
                         },
                         "age": {
                           "type": [
@@ -1406,7 +1406,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:26.445Z"
+                          "example": "2026-12-04T02:58:38.666Z"
                         },
                         "age": {
                           "type": [
@@ -1574,7 +1574,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 4998
+                          "example": 4999
                         },
                         "activities": {
                           "type": [
@@ -1589,28 +1589,28 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "462358"
+                                "example": "524792"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://www.getyourguide.com/cairo-l92/cairo-giza-pyramids-sphinx-tour-with-camel-ride-entry-t462358/"
+                                "example": "https://www.getyourguide.com/podgorica-l2392/podgorica-highlights-ostrog-and-zeta-nature-park-day-trip-t524792/"
                               },
                               "location": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "cairo-l92"
+                                "example": "podgorica-l2392"
                               },
                               "location_id": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "92"
+                                "example": "2392"
                               }
                             }
                           }
@@ -1626,7 +1626,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 4998
+                              "example": 4999
                             },
                             "has_more": {
                               "type": [
@@ -1646,7 +1646,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:28.995Z"
+                          "example": "2026-12-04T02:57:23.600Z"
                         },
                         "age": {
                           "type": [
@@ -1930,14 +1930,14 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 29107
+                                "example": 29137
                               },
                               "available_from": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T04:00:00+01:00"
+                                "example": "2026-12-04T08:00:00+01:00"
                               },
                               "location": {
                                 "type": [
@@ -1951,7 +1951,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg"
+                                "example": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg"
                               },
                               "position": {
                                 "type": [
@@ -1994,7 +1994,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:29.021Z"
+                          "example": "2026-12-04T02:59:10.777Z"
                         },
                         "age": {
                           "type": [
@@ -2206,21 +2206,21 @@
                             "integer",
                             "null"
                           ],
-                          "example": 1171
+                          "example": 1173
                         },
                         "complete": {
                           "type": [
                             "boolean",
                             "null"
                           ],
-                          "example": true
+                          "example": false
                         },
                         "count": {
                           "type": [
                             "integer",
                             "null"
                           ],
-                          "example": 1171
+                          "example": 155
                         },
                         "activities": {
                           "type": [
@@ -2298,7 +2298,7 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 29107
+                                "example": 29137
                               },
                               "category": {
                                 "type": [
@@ -2326,7 +2326,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T04:00:00+01:00"
+                                "example": "2026-12-04T08:00:00+01:00"
                               },
                               "location": {
                                 "type": [
@@ -2340,7 +2340,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg"
+                                "example": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg"
                               },
                               "position": {
                                 "type": [
@@ -2363,7 +2363,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 1171
+                              "example": 155
                             },
                             "has_more": {
                               "type": [
@@ -2383,7 +2383,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:29.089Z"
+                          "example": "2026-12-04T02:59:10.801Z"
                         },
                         "age": {
                           "type": [
@@ -2644,7 +2644,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:30.077Z"
+                          "example": "2026-12-04T02:58:26.866Z"
                         },
                         "age": {
                           "type": [
@@ -3164,7 +3164,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 1049
+                          "example": 1088
                         },
                         "has_more": {
                           "type": [
@@ -3249,14 +3249,14 @@
                                   "number",
                                   "null"
                                 ],
-                                "example": 4.19
+                                "example": 4.2
                               },
                               "rating_count": {
                                 "type": [
                                   "integer",
                                   "null"
                                 ],
-                                "example": 26848
+                                "example": 26740
                               },
                               "category": {
                                 "type": [
@@ -3284,7 +3284,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "2026-11-27T16:00:00+01:00"
+                                "example": "2026-12-04T09:30:00+01:00"
                               },
                               "location": {
                                 "type": [
@@ -3298,7 +3298,7 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/db8da9c4a17fa436ebc371b7f64d3a758ed4efb13bdf296d36224719613a15b7.jpg"
+                                "example": "https://cdn.getyourguide.com/img/tour/db8da9c4a17fa436ebc371b7f64d3a758ed4efb13bdf296d36224719613a15b7.jpg/132.jpg"
                               },
                               "position": {
                                 "type": [
@@ -3344,7 +3344,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-11-27T17:47:31.887Z"
+                          "example": "2026-12-04T02:59:15.385Z"
                         },
                         "age": {
                           "type": [

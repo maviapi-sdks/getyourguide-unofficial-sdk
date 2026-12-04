@@ -183,7 +183,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/getyourguide`. API version 2026-12-04. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /activities-all/{location}`
 
@@ -208,9 +208,9 @@ Parameters:
   "data": {
     "location": "venice-l35",
     "location_id": "35",
-    "total": 1171,
-    "complete": true,
-    "count": 1171,
+    "total": 1173,
+    "complete": false,
+    "count": 155,
     "activities": [
       {
         "id": "6849",
@@ -222,22 +222,22 @@ Parameters:
         "currency": "EUR",
         "price_label": "per person",
         "rating": 4.37,
-        "rating_count": 29107,
+        "rating_count": 29137,
         "category": "transfer",
         "duration": "50 - 100 minutes",
         "free_cancellation": true,
-        "available_from": "2026-11-27T04:00:00+01:00",
+        "available_from": "2026-12-04T08:00:00+01:00",
         "location": "Venice",
-        "image": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg",
+        "image": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg",
         "position": 1
       }
     ],
     "pagination": {
-      "count": 1171,
+      "count": 155,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:25.675Z",
+    "fetched_at": "2026-12-04T02:58:11.392Z",
     "age": 0
   },
   "cached": null,
@@ -282,10 +282,10 @@ Parameters:
         "price": 39,
         "currency": "EUR",
         "rating": 4.37,
-        "rating_count": 29107,
-        "available_from": "2026-11-27T04:00:00+01:00",
+        "rating_count": 29137,
+        "available_from": "2026-12-04T08:00:00+01:00",
         "location": "Venice",
-        "image": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg",
+        "image": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg",
         "position": 1
       }
     ],
@@ -294,7 +294,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:07.709Z",
+    "fetched_at": "2026-12-04T02:58:11.411Z",
     "age": 0
   },
   "cached": null,
@@ -339,19 +339,19 @@ Parameters:
     "title": "Rome: Colosseum 3-in-1 Tour with Underground Option",
     "description": "Step onto the Colosseum's Arena Floor—an experience few visitors enjoy, explore ancient temples and tombs in the Roman Forum, and visit Caesar's Palace on Palatine Hill, all with a local expert guide.",
     "images": [
-      "https://cdn.getyourguide.com/image/fit=crop,width=180,height=180/tour_img/de83673bd7f4f95ff8d7be25c511284d096843c63fb6f69ea5da5ec0e5e15fda.jpg"
+      "https://cdn.getyourguide.com/img/tour/de83673bd7f4f95ff8d7be25c511284d096843c63fb6f69ea5da5ec0e5e15fda.jpg/53.jpg"
     ],
     "price": 48,
     "currency": "EUR",
-    "rating": 4.556669946756984,
-    "review_count": 1741,
+    "rating": 4.546925737102655,
+    "review_count": 1775,
     "reviews": [
       {
-        "author": "Joy",
+        "author": "Jeremy",
         "rating": 5,
         "title": null,
-        "text": "What a memorable day. Loved it. Would do it again and recommend strongly.",
-        "date": "2026-11-27T07:30:59+01:00"
+        "text": "Our guide was great! The tour was in the morning so we had enough time to have a relaxed tour through the Forum and Palatine Hill before moving onto the Colosseum. We took about 45 minutes to an hour in the Colosseum itself. Great access to the arena floor as well as the upper 2 floors. Would recommend this tour if you are looking to visit the Colosseum with a guide. It was thorough, well organized, and informative!",
+        "date": "2026-12-03T15:52:51+01:00"
       }
     ],
     "url": "https://www.getyourguide.com/rome-l33/rome-colosseum-underground-experience-with-roman-forum-t631866/",
@@ -416,7 +416,7 @@ Parameters:
     ],
     "free_cancellation": true,
     "cancellation_policy": "Cancel up to 7 days in advance for a full refund",
-    "fetched_at": "2026-11-27T17:47:35.231Z",
+    "fetched_at": "2026-12-04T02:59:10.767Z",
     "age": 0
   },
   "cached": null,
@@ -471,7 +471,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:26.445Z",
+    "fetched_at": "2026-12-04T02:58:38.666Z",
     "age": 0
   },
   "cached": null,
@@ -509,21 +509,21 @@ Parameters:
 {
   "data": {
     "index": 0,
-    "count": 4998,
+    "count": 4999,
     "activities": [
       {
-        "id": "462358",
-        "url": "https://www.getyourguide.com/cairo-l92/cairo-giza-pyramids-sphinx-tour-with-camel-ride-entry-t462358/",
-        "location": "cairo-l92",
-        "location_id": "92"
+        "id": "524792",
+        "url": "https://www.getyourguide.com/podgorica-l2392/podgorica-highlights-ostrog-and-zeta-nature-park-day-trip-t524792/",
+        "location": "podgorica-l2392",
+        "location_id": "2392"
       }
     ],
     "pagination": {
-      "count": 4998,
+      "count": 4999,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:28.995Z",
+    "fetched_at": "2026-12-04T02:57:23.600Z",
     "age": 0
   },
   "cached": null,
@@ -581,10 +581,10 @@ Parameters:
         "price": 39,
         "currency": "EUR",
         "rating": 4.37,
-        "rating_count": 29107,
-        "available_from": "2026-11-27T04:00:00+01:00",
+        "rating_count": 29137,
+        "available_from": "2026-12-04T08:00:00+01:00",
         "location": "Venice",
-        "image": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg",
+        "image": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg",
         "position": 1
       }
     ],
@@ -593,7 +593,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:29.021Z",
+    "fetched_at": "2026-12-04T02:59:10.777Z",
     "age": 0
   },
   "cached": null,
@@ -640,9 +640,9 @@ Parameters:
     "location_id": "35",
     "detail": false,
     "enrich": 0,
-    "total": 1171,
-    "complete": true,
-    "count": 1171,
+    "total": 1173,
+    "complete": false,
+    "count": 155,
     "activities": [
       {
         "id": "6849",
@@ -654,22 +654,22 @@ Parameters:
         "currency": "EUR",
         "price_label": "per person",
         "rating": 4.37,
-        "rating_count": 29107,
+        "rating_count": 29137,
         "category": "transfer",
         "duration": "50 - 100 minutes",
         "free_cancellation": true,
-        "available_from": "2026-11-27T04:00:00+01:00",
+        "available_from": "2026-12-04T08:00:00+01:00",
         "location": "Venice",
-        "image": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/1d9ec02a63f56551.jpeg",
+        "image": "https://cdn.getyourguide.com/img/tour/1d9ec02a63f56551.jpeg/132.jpg",
         "position": 1
       }
     ],
     "pagination": {
-      "count": 1171,
+      "count": 155,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:29.089Z",
+    "fetched_at": "2026-12-04T02:59:10.801Z",
     "age": 0
   },
   "cached": null,
@@ -724,7 +724,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T17:47:30.077Z",
+    "fetched_at": "2026-12-04T02:58:26.866Z",
     "age": 0
   },
   "cached": null,
@@ -813,7 +813,7 @@ Parameters:
     "sort": "popularity",
     "page": 1,
     "page_size": 24,
-    "total": 1049,
+    "total": 1088,
     "has_more": true,
     "count": 24,
     "activities": [
@@ -826,14 +826,14 @@ Parameters:
         "original_price": 39,
         "currency": "EUR",
         "price_label": "per person",
-        "rating": 4.19,
-        "rating_count": 26848,
+        "rating": 4.2,
+        "rating_count": 26740,
         "category": "waterActivity",
         "duration": "30 minutes - 2 hours",
         "free_cancellation": true,
-        "available_from": "2026-11-27T16:00:00+01:00",
+        "available_from": "2026-12-04T09:30:00+01:00",
         "location": "Venice",
-        "image": "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=270,height=180,dpr=2/tour_img/db8da9c4a17fa436ebc371b7f64d3a758ed4efb13bdf296d36224719613a15b7.jpg",
+        "image": "https://cdn.getyourguide.com/img/tour/db8da9c4a17fa436ebc371b7f64d3a758ed4efb13bdf296d36224719613a15b7.jpg/132.jpg",
         "position": 1
       }
     ],
@@ -842,7 +842,7 @@ Parameters:
       "has_more": true,
       "next_cursor": "WzEsIjhhZjEzOWI3IixudWxsLDAseyJwYWdlIjoyfV0"
     },
-    "fetched_at": "2026-11-27T17:47:31.887Z",
+    "fetched_at": "2026-12-04T02:59:15.385Z",
     "age": 0
   },
   "cached": null,
