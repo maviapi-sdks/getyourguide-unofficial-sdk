@@ -198,7 +198,7 @@ Methods: `activities_all_by_location` (Python, Ruby) · `activitiesAllByLocation
 Parameters:
 
 - `location` (string, required, in the path): GetYourGuide place slug in the {city}-l{id} form, e.g. venice-l35 (from /locations, /catalog or an activity URL). Example: `venice-l35`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -262,9 +262,9 @@ Parameters:
 - `location` (string, required, in the path): GetYourGuide place slug in the {city}-l{id} form, e.g. venice-l35 (from /locations, /catalog or an activity URL). Example: `venice-l35`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -327,7 +327,7 @@ Methods: `activity_full_by_id` (Python, Ruby) · `activityFullById` (JavaScript/
 Parameters:
 
 - `id` (string, required, in the path): numeric activity id, the number after -t in an activity URL (e.g. 631866). Example: `631866`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -439,7 +439,7 @@ Methods: `activity_by_id` (Python, Ruby) · `activityById` (JavaScript/TypeScrip
 Parameters:
 
 - `id` (string, required, in the path): numeric activity id, the number after -t in an activity URL (e.g. 6851). Example: `6851`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -498,9 +498,9 @@ Parameters:
 - `index` (integer, optional): which activity sitemap file to read, 0-based (0 to about 60). Example: `0`.
 - `limit` (integer, optional): Rows in one page, 1 to 1000 (default 100).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -560,9 +560,9 @@ Parameters:
 - `enrich` (integer, optional): how many top listings get detail when detail=true (1-5). Example: `3`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -628,7 +628,7 @@ Parameters:
 - `location` (string, optional): GetYourGuide place slug, e.g. venice-l35 (from /locations). Example: `venice-l35`.
 - `detail` (string, optional): "true" to add detail to the top activities; "false" for listings only. One of: `true`, `false`. Example: `false`.
 - `enrich` (integer, optional): how many top activities get detail when detail=true (1-5). Example: `3`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -696,9 +696,9 @@ Parameters:
 - `q` (string, optional): name of a city, region, country or attraction (any case, accents optional). Example: `venice`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -773,9 +773,9 @@ Parameters:
 - `page` (integer, optional): page of the site's results, 24 per page (1 to 34; the site serves no pages past about 34). Narrow the query with filters to reach more rows. Example: `1`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

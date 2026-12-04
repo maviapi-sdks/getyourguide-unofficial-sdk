@@ -49,7 +49,7 @@ class GetyourguideClient:
         self.base_url = root.rstrip("/") + "/v1/sites/getyourguide"
         self.timeout = timeout
 
-    def activities_all_by_location(self, *, location: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activities_all_by_location(self, *, location: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Every tour and activity GetYourGuide lists for a place, with price, rating, duration
         and next availability.
@@ -62,11 +62,13 @@ class GetyourguideClient:
         Parameters:
           location (string, required): GetYourGuide place slug in the {city}-l{id} form,
             e.g. venice-l35 (from /locations, /catalog or an activity URL)
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/activities-all/{location}", {"location": location, undefined: undefined})
+        return self._get("/activities-all/{location}", {"location": location, "max_age": max_age})
 
-    def activities_by_location(self, *, location: str, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activities_by_location(self, *, location: str, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         The first page (24 rows) of tour and activity listings for a GetYourGuide place, in
         popularity order.
@@ -78,13 +80,21 @@ class GetyourguideClient:
             e.g. venice-l35 (from /locations, /catalog or an activity URL)
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/activities/{location}", {"location": location, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/activities/{location}", {"location": location, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def activity_full_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activity_full_by_id(self, *, id: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Full detail for one GetYourGuide activity, including meeting point, places visited,
         duration and cancellation policy.
@@ -97,11 +107,13 @@ class GetyourguideClient:
         Parameters:
           id (string, required): numeric activity id, the number after -t in an activity
             URL (e.g. 631866)
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/activity-full/{id}", {"id": id, undefined: undefined})
+        return self._get("/activity-full/{id}", {"id": id, "max_age": max_age})
 
-    def activity_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def activity_by_id(self, *, id: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Full detail for one activity: title, description, images, starting price, average
         rating, review count and a sample of recent reviews (author, rating, title, text,
@@ -112,11 +124,13 @@ class GetyourguideClient:
         Parameters:
           id (string, required): numeric activity id, the number after -t in an activity
             URL (e.g. 6851)
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/activity/{id}", {"id": id, undefined: undefined})
+        return self._get("/activity/{id}", {"id": id, "max_age": max_age})
 
-    def catalog(self, *, index: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def catalog(self, *, index: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Activity URLs from one GetYourGuide activity sitemap file, each with its activity id
         and place slug.
@@ -130,13 +144,21 @@ class GetyourguideClient:
           index (integer): which activity sitemap file to read, 0-based (0 to about 60)
           limit (integer): Rows in one page, 1 to 1000 (default 100)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/catalog", {"index": index, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/catalog", {"index": index, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def explore(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         A place's first page of tour and activity listings (24 rows), with the top listings
         optionally carrying full detail.
@@ -153,13 +175,21 @@ class GetyourguideClient:
           enrich (integer): how many top listings get detail when detail=true (1-5)
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore", {"location": location, "detail": detail, "enrich": enrich, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore", {"location": location, "detail": detail, "enrich": enrich, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def explore_all(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_all(self, *, location: Optional[str] = None, detail: Optional[str] = None, enrich: Optional[int] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Every tour and activity GetYourGuide lists for a place, with the top ones optionally
         carrying full detail.
@@ -174,11 +204,13 @@ class GetyourguideClient:
           detail (string): "true" to add detail to the top activities; "false" for
             listings only. One of: true, false
           enrich (integer): how many top activities get detail when detail=true (1-5)
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore-all", {"location": location, "detail": detail, "enrich": enrich, undefined: undefined})
+        return self._get("/explore-all", {"location": location, "detail": detail, "enrich": enrich, "max_age": max_age})
 
-    def locations(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def locations(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         GetYourGuide places whose name matches the text, with the place slug the other
         endpoints take as location.
@@ -193,13 +225,21 @@ class GetyourguideClient:
             optional)
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/locations", {"q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/locations", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def search(self, *, q: Optional[str] = None, location: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, sort: Optional[str] = None, languages: Optional[str] = None, duration: Optional[str] = None, min_rating: Optional[str] = None, start_time: Optional[str] = None, features: Optional[str] = None, categories: Optional[str] = None, departs_from: Optional[str] = None, page: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search(self, *, q: Optional[str] = None, location: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, sort: Optional[str] = None, languages: Optional[str] = None, duration: Optional[str] = None, min_rating: Optional[str] = None, start_time: Optional[str] = None, features: Optional[str] = None, categories: Optional[str] = None, departs_from: Optional[str] = None, page: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         One page (24 rows) of GetYourGuide tour and activity search results by text and/or
         place, with filters and sort orders.
@@ -240,11 +280,19 @@ class GetyourguideClient:
             serves no pages past about 34). Narrow the query with filters to reach more rows
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search", {"q": q, "location": location, "date_from": date_from, "date_to": date_to, "min_price": min_price, "max_price": max_price, "sort": sort, "languages": languages, "duration": duration, "min_rating": min_rating, "start_time": start_time, "features": features, "categories": categories, "departs_from": departs_from, "page": page, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search", {"q": q, "location": location, "date_from": date_from, "date_to": date_to, "min_price": min_price, "max_price": max_price, "sort": sort, "languages": languages, "duration": duration, "min_rating": min_rating, "start_time": start_time, "features": features, "categories": categories, "departs_from": departs_from, "page": page, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

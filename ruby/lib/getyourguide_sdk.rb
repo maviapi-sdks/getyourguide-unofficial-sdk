@@ -44,7 +44,9 @@ module GetyourguideSdk
     # Parameters:
     #   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
     #     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-    #   undefined (string)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def activities_all_by_location(**params)
       get("/activities-all/{location}", params, %w[location])
     end
@@ -59,9 +61,17 @@ module GetyourguideSdk
     #     e.g. venice-l35 (from /locations, /catalog or an activity URL)
     #   limit (integer): Rows in one page, 1 to 200 (default 50)
     #   offset (integer): Rows to skip before the page starts (default 0)
-    #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
+    #   fields (string): Row fields to keep in a list answer, comma separated (at most
+    #     50). A dot reaches into an object, or into each object of an array (venue.city).
+    #     A name no row has is a 400 that lists the fields a row has
+    #   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    #     other params: the next page of the same stored copy of the list, so a walk never
+    #     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    #     for other params is 400 invalid_cursor; a copy that is gone is 410
+    #     cursor_expired (start again without cursor)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def activities_by_location(**params)
       get("/activities/{location}", params, %w[location])
     end
@@ -77,7 +87,9 @@ module GetyourguideSdk
     # Parameters:
     #   id (string, required): numeric activity id, the number after -t in an activity
     #     URL (e.g. 631866)
-    #   undefined (string)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def activity_full_by_id(**params)
       get("/activity-full/{id}", params, %w[id])
     end
@@ -91,7 +103,9 @@ module GetyourguideSdk
     # Parameters:
     #   id (string, required): numeric activity id, the number after -t in an activity
     #     URL (e.g. 6851)
-    #   undefined (string)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def activity_by_id(**params)
       get("/activity/{id}", params, %w[id])
     end
@@ -108,9 +122,17 @@ module GetyourguideSdk
     #   index (integer): which activity sitemap file to read, 0-based (0 to about 60)
     #   limit (integer): Rows in one page, 1 to 1000 (default 100)
     #   offset (integer): Rows to skip before the page starts (default 0)
-    #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
+    #   fields (string): Row fields to keep in a list answer, comma separated (at most
+    #     50). A dot reaches into an object, or into each object of an array (venue.city).
+    #     A name no row has is a 400 that lists the fields a row has
+    #   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    #     other params: the next page of the same stored copy of the list, so a walk never
+    #     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    #     for other params is 400 invalid_cursor; a copy that is gone is 410
+    #     cursor_expired (start again without cursor)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def catalog(**params)
       get("/catalog", params, %w[])
     end
@@ -130,9 +152,17 @@ module GetyourguideSdk
     #   enrich (integer): how many top listings get detail when detail=true (1-5)
     #   limit (integer): Rows in one page, 1 to 200 (default 50)
     #   offset (integer): Rows to skip before the page starts (default 0)
-    #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
+    #   fields (string): Row fields to keep in a list answer, comma separated (at most
+    #     50). A dot reaches into an object, or into each object of an array (venue.city).
+    #     A name no row has is a 400 that lists the fields a row has
+    #   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    #     other params: the next page of the same stored copy of the list, so a walk never
+    #     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    #     for other params is 400 invalid_cursor; a copy that is gone is 410
+    #     cursor_expired (start again without cursor)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def explore(**params)
       get("/explore", params, %w[])
     end
@@ -150,7 +180,9 @@ module GetyourguideSdk
     #   detail (string): "true" to add detail to the top activities; "false" for
     #     listings only. One of: true, false
     #   enrich (integer): how many top activities get detail when detail=true (1-5)
-    #   undefined (string)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def explore_all(**params)
       get("/explore-all", params, %w[])
     end
@@ -168,9 +200,17 @@ module GetyourguideSdk
     #     optional)
     #   limit (integer): Rows in one page, 1 to 200 (default 50)
     #   offset (integer): Rows to skip before the page starts (default 0)
-    #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
+    #   fields (string): Row fields to keep in a list answer, comma separated (at most
+    #     50). A dot reaches into an object, or into each object of an array (venue.city).
+    #     A name no row has is a 400 that lists the fields a row has
+    #   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    #     other params: the next page of the same stored copy of the list, so a walk never
+    #     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    #     for other params is 400 invalid_cursor; a copy that is gone is 410
+    #     cursor_expired (start again without cursor)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def locations(**params)
       get("/locations", params, %w[])
     end
@@ -214,9 +254,17 @@ module GetyourguideSdk
     #     serves no pages past about 34). Narrow the query with filters to reach more rows
     #   limit (integer): Rows in one page, 1 to 200 (default 50)
     #   offset (integer): Rows to skip before the page starts (default 0)
-    #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
+    #   fields (string): Row fields to keep in a list answer, comma separated (at most
+    #     50). A dot reaches into an object, or into each object of an array (venue.city).
+    #     A name no row has is a 400 that lists the fields a row has
+    #   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    #     other params: the next page of the same stored copy of the list, so a walk never
+    #     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    #     for other params is 400 invalid_cursor; a copy that is gone is 410
+    #     cursor_expired (start again without cursor)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def search(**params)
       get("/search", params, %w[])
     end

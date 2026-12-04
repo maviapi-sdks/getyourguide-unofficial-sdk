@@ -49,13 +49,15 @@ class GetyourguideClient
      * Parameters:
      *   $location (string, required): GetYourGuide place slug in the {city}-l{id} form,
      *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function activitiesAllByLocation(string $location, ?string $undefined = null): array
+    public function activitiesAllByLocation(string $location, ?int $max_age = null): array
     {
-        return $this->get('/activities-all/{location}', ['location' => $location, undefined => $undefined]);
+        return $this->get('/activities-all/{location}', ['location' => $location, 'max_age' => $max_age]);
     }
 
     /**
@@ -69,15 +71,23 @@ class GetyourguideClient
      *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function activitiesByLocation(string $location, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function activitiesByLocation(string $location, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/activities/{location}', ['location' => $location, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/activities/{location}', ['location' => $location, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -92,13 +102,15 @@ class GetyourguideClient
      * Parameters:
      *   $id (string, required): numeric activity id, the number after -t in an activity
      *     URL (e.g. 631866)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function activityFullById(string $id, ?string $undefined = null): array
+    public function activityFullById(string $id, ?int $max_age = null): array
     {
-        return $this->get('/activity-full/{id}', ['id' => $id, undefined => $undefined]);
+        return $this->get('/activity-full/{id}', ['id' => $id, 'max_age' => $max_age]);
     }
 
     /**
@@ -111,13 +123,15 @@ class GetyourguideClient
      * Parameters:
      *   $id (string, required): numeric activity id, the number after -t in an activity
      *     URL (e.g. 6851)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function activityById(string $id, ?string $undefined = null): array
+    public function activityById(string $id, ?int $max_age = null): array
     {
-        return $this->get('/activity/{id}', ['id' => $id, undefined => $undefined]);
+        return $this->get('/activity/{id}', ['id' => $id, 'max_age' => $max_age]);
     }
 
     /**
@@ -133,15 +147,23 @@ class GetyourguideClient
      *   $index (integer): which activity sitemap file to read, 0-based (0 to about 60)
      *   $limit (integer): Rows in one page, 1 to 1000 (default 100)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function catalog(?int $index = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function catalog(?int $index = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/catalog', ['index' => $index, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/catalog', ['index' => $index, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -160,15 +182,23 @@ class GetyourguideClient
      *   $enrich (integer): how many top listings get detail when detail=true (1-5)
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function explore(?string $location = null, ?string $detail = null, ?int $enrich = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function explore(?string $location = null, ?string $detail = null, ?int $enrich = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/explore', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -185,13 +215,15 @@ class GetyourguideClient
      *   $detail (string): "true" to add detail to the top activities; "false" for
      *     listings only. One of: true, false
      *   $enrich (integer): how many top activities get detail when detail=true (1-5)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function exploreAll(?string $location = null, ?string $detail = null, ?int $enrich = null, ?string $undefined = null): array
+    public function exploreAll(?string $location = null, ?string $detail = null, ?int $enrich = null, ?int $max_age = null): array
     {
-        return $this->get('/explore-all', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, undefined => $undefined]);
+        return $this->get('/explore-all', ['location' => $location, 'detail' => $detail, 'enrich' => $enrich, 'max_age' => $max_age]);
     }
 
     /**
@@ -208,15 +240,23 @@ class GetyourguideClient
      *     optional)
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function locations(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function locations(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/locations', ['q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/locations', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -260,15 +300,23 @@ class GetyourguideClient
      *     serves no pages past about 34). Narrow the query with filters to reach more rows
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function search(?string $q = null, ?string $location = null, ?string $date_from = null, ?string $date_to = null, ?string $min_price = null, ?string $max_price = null, ?string $sort = null, ?string $languages = null, ?string $duration = null, ?string $min_rating = null, ?string $start_time = null, ?string $features = null, ?string $categories = null, ?string $departs_from = null, ?int $page = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function search(?string $q = null, ?string $location = null, ?string $date_from = null, ?string $date_to = null, ?string $min_price = null, ?string $max_price = null, ?string $sort = null, ?string $languages = null, ?string $duration = null, ?string $min_rating = null, ?string $start_time = null, ?string $features = null, ?string $categories = null, ?string $departs_from = null, ?int $page = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/search', ['q' => $q, 'location' => $location, 'date_from' => $date_from, 'date_to' => $date_to, 'min_price' => $min_price, 'max_price' => $max_price, 'sort' => $sort, 'languages' => $languages, 'duration' => $duration, 'min_rating' => $min_rating, 'start_time' => $start_time, 'features' => $features, 'categories' => $categories, 'departs_from' => $departs_from, 'page' => $page, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search', ['q' => $q, 'location' => $location, 'date_from' => $date_from, 'date_to' => $date_to, 'min_price' => $min_price, 'max_price' => $max_price, 'sort' => $sort, 'languages' => $languages, 'duration' => $duration, 'min_rating' => $min_rating, 'start_time' => $start_time, 'features' => $features, 'categories' => $categories, 'departs_from' => $departs_from, 'page' => $page, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**

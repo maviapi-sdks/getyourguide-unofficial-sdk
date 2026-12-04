@@ -22,7 +22,12 @@ export interface ActivitiesAllByLocationParams {
    * /catalog or an activity URL)
    */
   "location": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ActivitiesByLocationParams {
@@ -39,9 +44,26 @@ export interface ActivitiesByLocationParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ActivityFullByIdParams {
@@ -49,7 +71,12 @@ export interface ActivityFullByIdParams {
    * numeric activity id, the number after -t in an activity URL (e.g. 631866)
    */
   "id": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ActivityByIdParams {
@@ -57,7 +84,12 @@ export interface ActivityByIdParams {
    * numeric activity id, the number after -t in an activity URL (e.g. 6851)
    */
   "id": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface CatalogParams {
@@ -73,9 +105,26 @@ export interface CatalogParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ExploreParams {
@@ -100,9 +149,26 @@ export interface ExploreParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ExploreAllParams {
@@ -119,7 +185,12 @@ export interface ExploreAllParams {
    * how many top activities get detail when detail=true (1-5)
    */
   "enrich"?: number;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface LocationsParams {
@@ -135,9 +206,26 @@ export interface LocationsParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface SearchParams {
@@ -219,9 +307,26 @@ export interface SearchParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export declare class GetyourguideClient {
@@ -239,7 +344,9 @@ export declare class GetyourguideClient {
    * Parameters:
    *   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
    *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   activitiesAllByLocation(params: ActivitiesAllByLocationParams): Promise<Record<string, any>>;
   /**
@@ -253,9 +360,17 @@ export declare class GetyourguideClient {
    *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   activitiesByLocation(params: ActivitiesByLocationParams): Promise<Record<string, any>>;
   /**
@@ -270,7 +385,9 @@ export declare class GetyourguideClient {
    * Parameters:
    *   id (string, required): numeric activity id, the number after -t in an activity
    *     URL (e.g. 631866)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   activityFullById(params: ActivityFullByIdParams): Promise<Record<string, any>>;
   /**
@@ -283,7 +400,9 @@ export declare class GetyourguideClient {
    * Parameters:
    *   id (string, required): numeric activity id, the number after -t in an activity
    *     URL (e.g. 6851)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   activityById(params: ActivityByIdParams): Promise<Record<string, any>>;
   /**
@@ -299,9 +418,17 @@ export declare class GetyourguideClient {
    *   index (integer): which activity sitemap file to read, 0-based (0 to about 60)
    *   limit (integer): Rows in one page, 1 to 1000 (default 100)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   catalog(params?: CatalogParams): Promise<Record<string, any>>;
   /**
@@ -320,9 +447,17 @@ export declare class GetyourguideClient {
    *   enrich (integer): how many top listings get detail when detail=true (1-5)
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -339,7 +474,9 @@ export declare class GetyourguideClient {
    *   detail (string): "true" to add detail to the top activities; "false" for
    *     listings only. One of: true, false
    *   enrich (integer): how many top activities get detail when detail=true (1-5)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   exploreAll(params?: ExploreAllParams): Promise<Record<string, any>>;
   /**
@@ -356,9 +493,17 @@ export declare class GetyourguideClient {
    *     optional)
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   locations(params?: LocationsParams): Promise<Record<string, any>>;
   /**
@@ -401,9 +546,17 @@ export declare class GetyourguideClient {
    *     serves no pages past about 34). Narrow the query with filters to reach more rows
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   search(params?: SearchParams): Promise<Record<string, any>>;
 }
