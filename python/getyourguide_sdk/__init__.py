@@ -59,12 +59,17 @@ class GetyourguideClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           location (string, required): GetYourGuide place slug in the {city}-l{id} form,
             e.g. venice-l35 (from /locations, /catalog or an activity URL)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/activities-all/{location}", {"location": location, "max_age": max_age})
 
@@ -74,6 +79,10 @@ class GetyourguideClient:
         popularity order.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           location (string, required): GetYourGuide place slug in the {city}-l{id} form,
@@ -89,8 +98,9 @@ class GetyourguideClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/activities/{location}", {"location": location, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -104,12 +114,17 @@ class GetyourguideClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           id (string, required): numeric activity id, the number after -t in an activity
             URL (e.g. 631866)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/activity-full/{id}", {"id": id, "max_age": max_age})
 
@@ -121,12 +136,17 @@ class GetyourguideClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           id (string, required): numeric activity id, the number after -t in an activity
             URL (e.g. 6851)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/activity/{id}", {"id": id, "max_age": max_age})
 
@@ -139,6 +159,10 @@ class GetyourguideClient:
         letters, digits and hyphens are left out.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           index (integer): which activity sitemap file to read, 0-based (0 to about 60)
@@ -153,8 +177,9 @@ class GetyourguideClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/catalog", {"index": index, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -167,6 +192,10 @@ class GetyourguideClient:
         in a detail object on the top enrich listings.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
@@ -184,8 +213,9 @@ class GetyourguideClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/explore", {"location": location, "detail": detail, "enrich": enrich, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -199,14 +229,19 @@ class GetyourguideClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
           detail (string): "true" to add detail to the top activities; "false" for
             listings only. One of: true, false
           enrich (integer): how many top activities get detail when detail=true (1-5)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/explore-all", {"location": location, "detail": detail, "enrich": enrich, "max_age": max_age})
 
@@ -219,6 +254,10 @@ class GetyourguideClient:
         type and a descriptor such as 'City in Italy'.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           q (string): name of a city, region, country or attraction (any case, accents
@@ -234,8 +273,9 @@ class GetyourguideClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/locations", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -248,6 +288,10 @@ class GetyourguideClient:
         holds more.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           q (string): free text as typed in the site's search box (an activity, attraction
@@ -289,8 +333,9 @@ class GetyourguideClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/search", {"q": q, "location": location, "date_from": date_from, "date_to": date_to, "min_price": min_price, "max_price": max_price, "sort": sort, "languages": languages, "duration": duration, "min_rating": min_rating, "start_time": start_time, "features": features, "categories": categories, "departs_from": departs_from, "page": page, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 

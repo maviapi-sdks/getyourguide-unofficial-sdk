@@ -24,8 +24,9 @@ export interface ActivitiesAllByLocationParams {
   "location": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -60,8 +61,9 @@ export interface ActivitiesByLocationParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -73,8 +75,9 @@ export interface ActivityFullByIdParams {
   "id": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -86,8 +89,9 @@ export interface ActivityByIdParams {
   "id": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -121,8 +125,9 @@ export interface CatalogParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -165,8 +170,9 @@ export interface ExploreParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -187,8 +193,9 @@ export interface ExploreAllParams {
   "enrich"?: number;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -222,8 +229,9 @@ export interface LocationsParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -323,8 +331,9 @@ export interface SearchParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -341,12 +350,17 @@ export declare class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
    *     e.g. venice-l35 (from /locations, /catalog or an activity URL)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   activitiesAllByLocation(params: ActivitiesAllByLocationParams): Promise<Record<string, any>>;
   /**
@@ -354,6 +368,10 @@ export declare class GetyourguideClient {
    * popularity order.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
@@ -369,8 +387,9 @@ export declare class GetyourguideClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   activitiesByLocation(params: ActivitiesByLocationParams): Promise<Record<string, any>>;
   /**
@@ -382,12 +401,17 @@ export declare class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   id (string, required): numeric activity id, the number after -t in an activity
    *     URL (e.g. 631866)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   activityFullById(params: ActivityFullByIdParams): Promise<Record<string, any>>;
   /**
@@ -397,12 +421,17 @@ export declare class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   id (string, required): numeric activity id, the number after -t in an activity
    *     URL (e.g. 6851)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   activityById(params: ActivityByIdParams): Promise<Record<string, any>>;
   /**
@@ -413,6 +442,10 @@ export declare class GetyourguideClient {
    * letters, digits and hyphens are left out.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   index (integer): which activity sitemap file to read, 0-based (0 to about 60)
@@ -427,8 +460,9 @@ export declare class GetyourguideClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   catalog(params?: CatalogParams): Promise<Record<string, any>>;
   /**
@@ -439,6 +473,10 @@ export declare class GetyourguideClient {
    * in a detail object on the top enrich listings.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
@@ -456,8 +494,9 @@ export declare class GetyourguideClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -469,14 +508,19 @@ export declare class GetyourguideClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
    *   detail (string): "true" to add detail to the top activities; "false" for
    *     listings only. One of: true, false
    *   enrich (integer): how many top activities get detail when detail=true (1-5)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   exploreAll(params?: ExploreAllParams): Promise<Record<string, any>>;
   /**
@@ -487,6 +531,10 @@ export declare class GetyourguideClient {
    * type and a descriptor such as 'City in Italy'.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): name of a city, region, country or attraction (any case, accents
@@ -502,8 +550,9 @@ export declare class GetyourguideClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   locations(params?: LocationsParams): Promise<Record<string, any>>;
   /**
@@ -514,6 +563,10 @@ export declare class GetyourguideClient {
    * holds more.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): free text as typed in the site's search box (an activity, attraction
@@ -555,8 +608,9 @@ export declare class GetyourguideClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   search(params?: SearchParams): Promise<Record<string, any>>;
 }

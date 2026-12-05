@@ -36,6 +36,10 @@ export class GetyourguideClient {
    * remaining activities by ascending price.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   activitiesAllByLocation(params) {
     return this.request("/activities-all/{location}", params, ["location"]);
@@ -46,6 +50,10 @@ export class GetyourguideClient {
    * popularity order.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   activitiesByLocation(params) {
     return this.request("/activities/{location}", params, ["location"]);
@@ -59,6 +67,10 @@ export class GetyourguideClient {
    * languages, and the city and country.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   activityFullById(params) {
     return this.request("/activity-full/{id}", params, ["id"]);
@@ -70,6 +82,10 @@ export class GetyourguideClient {
    * date).
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   activityById(params) {
     return this.request("/activity/{id}", params, ["id"]);
@@ -83,6 +99,10 @@ export class GetyourguideClient {
    * letters, digits and hyphens are left out.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   catalog(params = {}) {
     return this.request("/catalog", params, []);
@@ -96,6 +116,10 @@ export class GetyourguideClient {
    * in a detail object on the top enrich listings.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   explore(params = {}) {
     return this.request("/explore", params, []);
@@ -109,6 +133,10 @@ export class GetyourguideClient {
    * images, recent reviews) is in a detail object on the top enrich activities.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   exploreAll(params = {}) {
     return this.request("/explore-all", params, []);
@@ -122,6 +150,10 @@ export class GetyourguideClient {
    * type and a descriptor such as 'City in Italy'.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   locations(params = {}) {
     return this.request("/locations", params, []);
@@ -135,6 +167,10 @@ export class GetyourguideClient {
    * holds more.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   search(params = {}) {
     return this.request("/search", params, []);

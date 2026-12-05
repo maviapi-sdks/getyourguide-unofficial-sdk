@@ -25,8 +25,9 @@
       "get": {
         "operationId": "activitiesAllByLocation",
         "summary": "Activities V2",
-        "description": "Every tour and activity GetYourGuide lists for a place, with price, rating, duration and next availability.\n\ntotal is the site's own count. Rows come in the site's popularity order, then the remaining activities by ascending price.\n\nEach successful request uses 5 credits.",
+        "description": "Every tour and activity GetYourGuide lists for a place, with price, rating, duration and next availability.\n\ntotal is the site's own count. Rows come in the site's popularity order, then the remaining activities by ascending price.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "location",
@@ -347,8 +348,9 @@
       "get": {
         "operationId": "activitiesByLocation",
         "summary": "Activities",
-        "description": "The first page (24 rows) of tour and activity listings for a GetYourGuide place, in popularity order.\n\nEach successful request uses 5 credits.",
+        "description": "The first page (24 rows) of tour and activity listings for a GetYourGuide place, in popularity order.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "location",
@@ -661,8 +663,9 @@
       "get": {
         "operationId": "activityFullById",
         "summary": "Activity V2",
-        "description": "Full detail for one GetYourGuide activity, including meeting point, places visited, duration and cancellation policy.\n\nIncludes everything /activity returns, plus start and end points, pickup, guide languages, and the city and country.\n\nEach successful request uses 5 credits.",
+        "description": "Full detail for one GetYourGuide activity, including meeting point, places visited, duration and cancellation policy.\n\nIncludes everything /activity returns, plus start and end points, pickup, guide languages, and the city and country.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "id",
@@ -1206,8 +1209,9 @@
       "get": {
         "operationId": "activityById",
         "summary": "Activity",
-        "description": "Full detail for one activity: title, description, images, starting price, average rating, review count and a sample of recent reviews (author, rating, title, text, date).\n\nEach successful request uses 5 credits.",
+        "description": "Full detail for one activity: title, description, images, starting price, average rating, review count and a sample of recent reviews (author, rating, title, text, date).\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "id",
@@ -1465,8 +1469,9 @@
       "get": {
         "operationId": "catalog",
         "summary": "Catalog",
-        "description": "Activity URLs from one GetYourGuide activity sitemap file, each with its activity id and place slug.\n\nAbout 5000 URLs per file. URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out.\n\nEach successful request uses 5 credits.",
+        "description": "Activity URLs from one GetYourGuide activity sitemap file, each with its activity id and place slug.\n\nAbout 5000 URLs per file. URLs whose slugs hold characters other than lowercase letters, digits and hyphens are left out.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "index",
@@ -1731,8 +1736,9 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "A place's first page of tour and activity listings (24 rows), with the top listings optionally carrying full detail.\n\nSame rows and order as /activities. Detail (description, images, recent reviews) is in a detail object on the top enrich listings.\n\nEach successful request uses 5 credits.",
+        "description": "A place's first page of tour and activity listings (24 rows), with the top listings optionally carrying full detail.\n\nSame rows and order as /activities. Detail (description, images, recent reviews) is in a detail object on the top enrich listings.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "location",
@@ -2079,8 +2085,9 @@
       "get": {
         "operationId": "exploreAll",
         "summary": "Explore V2",
-        "description": "Every tour and activity GetYourGuide lists for a place, with the top ones optionally carrying full detail.\n\nSame rows as /activities-all; total is the site's count. Detail (description, images, recent reviews) is in a detail object on the top enrich activities.\n\nEach successful request uses 5 credits.",
+        "description": "Every tour and activity GetYourGuide lists for a place, with the top ones optionally carrying full detail.\n\nSame rows as /activities-all; total is the site's count. Detail (description, images, recent reviews) is in a detail object on the top enrich activities.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "location",
@@ -2442,8 +2449,9 @@
       "get": {
         "operationId": "locations",
         "summary": "Locations",
-        "description": "GetYourGuide places whose name matches the text, with the place slug the other endpoints take as location.\n\nRelevance order, at most the site's top 20 suggestions. Each place has an id, name, type and a descriptor such as 'City in Italy'.\n\nEach successful request uses 5 credits.",
+        "description": "GetYourGuide places whose name matches the text, with the place slug the other endpoints take as location.\n\nRelevance order, at most the site's top 20 suggestions. Each place has an id, name, type and a descriptor such as 'City in Italy'.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -2729,8 +2737,9 @@
       "get": {
         "operationId": "search",
         "summary": "Search",
-        "description": "One page (24 rows) of GetYourGuide tour and activity search results by text and/or place, with filters and sort orders.\n\ntotal is the site's own count of results for the query; has_more says whether page+1 holds more.\n\nEach successful request uses 5 credits.",
+        "description": "One page (24 rows) of GetYourGuide tour and activity search results by text and/or place, with filters and sort orders.\n\ntotal is the site's own count of results for the query; has_more says whether page+1 holds more.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -3457,7 +3466,7 @@
         "name": "max_age",
         "in": "query",
         "required": false,
-        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
         "schema": {
           "type": "integer",
           "minimum": 0,

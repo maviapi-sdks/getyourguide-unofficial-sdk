@@ -41,12 +41,17 @@ module GetyourguideSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
     #     e.g. venice-l35 (from /locations, /catalog or an activity URL)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def activities_all_by_location(**params)
       get("/activities-all/{location}", params, %w[location])
     end
@@ -55,6 +60,10 @@ module GetyourguideSdk
     # popularity order.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   location (string, required): GetYourGuide place slug in the {city}-l{id} form,
@@ -70,8 +79,9 @@ module GetyourguideSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def activities_by_location(**params)
       get("/activities/{location}", params, %w[location])
     end
@@ -84,12 +94,17 @@ module GetyourguideSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   id (string, required): numeric activity id, the number after -t in an activity
     #     URL (e.g. 631866)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def activity_full_by_id(**params)
       get("/activity-full/{id}", params, %w[id])
     end
@@ -100,12 +115,17 @@ module GetyourguideSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   id (string, required): numeric activity id, the number after -t in an activity
     #     URL (e.g. 6851)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def activity_by_id(**params)
       get("/activity/{id}", params, %w[id])
     end
@@ -117,6 +137,10 @@ module GetyourguideSdk
     # letters, digits and hyphens are left out.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   index (integer): which activity sitemap file to read, 0-based (0 to about 60)
@@ -131,8 +155,9 @@ module GetyourguideSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def catalog(**params)
       get("/catalog", params, %w[])
     end
@@ -144,6 +169,10 @@ module GetyourguideSdk
     # in a detail object on the top enrich listings.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
@@ -161,8 +190,9 @@ module GetyourguideSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def explore(**params)
       get("/explore", params, %w[])
     end
@@ -175,14 +205,19 @@ module GetyourguideSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   location (string): GetYourGuide place slug, e.g. venice-l35 (from /locations)
     #   detail (string): "true" to add detail to the top activities; "false" for
     #     listings only. One of: true, false
     #   enrich (integer): how many top activities get detail when detail=true (1-5)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def explore_all(**params)
       get("/explore-all", params, %w[])
     end
@@ -194,6 +229,10 @@ module GetyourguideSdk
     # type and a descriptor such as 'City in Italy'.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   q (string): name of a city, region, country or attraction (any case, accents
@@ -209,8 +248,9 @@ module GetyourguideSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def locations(**params)
       get("/locations", params, %w[])
     end
@@ -222,6 +262,10 @@ module GetyourguideSdk
     # holds more.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   q (string): free text as typed in the site's search box (an activity, attraction
@@ -263,8 +307,9 @@ module GetyourguideSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def search(**params)
       get("/search", params, %w[])
     end
